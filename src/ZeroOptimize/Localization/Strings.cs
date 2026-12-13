@@ -54,8 +54,7 @@ public static class Strings
         ["Tray.Overlay"] = ("Overlay ein/aus", "Toggle overlay"),
         ["Tray.Exit"] = ("Beenden", "Exit"),
         ["Update.Available"] = ("Update verfügbar: {0}", "Update available: {0}"),
-        ["Update.Open"] = ("Version {0} ist verfügbar. Release-Seite öffnen? (Es wird nichts automatisch heruntergeladen.)", "Version {0} is available. Open the release page? (Nothing is downloaded automatically.)"),
-        ["Update.OpenButton"] = ("Release öffnen", "Open release"),
+                ["Update.OpenButton"] = ("Release öffnen", "Open release"),
 
         // ---------------- Login
         ["Login.Tagline"] = ("Performance. Ohne Kompromisse.", "Performance. No compromises."),
@@ -653,7 +652,7 @@ public static class Strings
         ["Set.RpNever"] = ("Nie (nur ZERO-Sicherungen)", "Never (ZERO backups only)"),
         ["Set.Updates"] = ("AUTOMATISCHE UPDATES", "AUTOMATIC UPDATES"),
         ["Set.AutoUpdates"] = ("Beim Start nach Updates suchen", "Check for updates on start"),
-        ["Set.UpdateHint"] = ("Optional: GitHub-Repository (Besitzer/Name). Es wird nur die öffentliche Release-Liste abgefragt; Downloads erfolgen nie automatisch.", "Optional: GitHub repository (owner/name). Only the public release list is queried; downloads never happen automatically."),
+        ["Set.UpdateHint"] = ("Fragt die öffentliche Release-Liste auf GitHub ab. Ein Update wird nur nach deiner Bestätigung heruntergeladen, geprüft und installiert.", "Queries the public release list on GitHub. An update is only downloaded, verified and installed after you confirm."),
         ["Set.CheckNow"] = ("Jetzt prüfen", "Check now"),
         ["Set.Checking"] = ("Prüfe …", "Checking …"),
         ["Set.CurrentVersion"] = ("Installierte Version: {0}", "Installed version: {0}"),
@@ -877,5 +876,18 @@ public static class Strings
         ["Sto.LargestFiles"] = ("Größte Dateien", "Largest files"),
         ["Sto.StorageSense"] = ("Speicheroptimierung", "Storage Sense"),
         ["Sto.Cleanmgr"] = ("Datenträgerbereinigung", "Disk Cleanup"),
+
+        // ---------------------------------------------- Updates
+        ["Update.AvailableToast"] = ("Update {0} verfügbar – Einstellungen → Auf Updates prüfen.", "Update {0} available – Settings → Check for updates."),
+        ["Update.NoRelease"] = ("Noch keine Version auf GitHub veröffentlicht ({0}).", "No version published on GitHub yet ({0})."),
+        ["Update.Error"] = ("Update-Prüfung fehlgeschlagen: {0}", "Update check failed: {0}"),
+        ["Update.NoAsset"] = ("Version {0} ist verfügbar, aber im Release fehlt das Setup. Release-Seite öffnen?", "Version {0} is available, but the release has no setup. Open the release page?"),
+        ["Update.Portable"] = ("Version {0} ist verfügbar. Diese ZERO-Kopie wurde nicht über das Setup installiert – Release-Seite zum Herunterladen öffnen?", "Version {0} is available. This copy of ZERO was not installed with the setup – open the release page to download?"),
+        ["Update.Install"] = ("Version {0} ist verfügbar (installiert: {1}). Jetzt herunterladen ({2}) und installieren?", "Version {0} is available (installed: {1}). Download ({2}) and install now?"),
+        ["Update.InstallDetail1"] = ("ZERO wird kurz beendet, aktualisiert und danach automatisch neu gestartet.", "ZERO closes briefly, updates and restarts automatically."),
+        ["Update.InstallDetail2"] = ("Einstellungen, Lizenz und Tweak-Sicherungen bleiben erhalten.", "Settings, license and tweak backups are kept."),
+        ["Update.InstallButton"] = ("Herunterladen & installieren", "Download & install"),
+        ["Update.Downloading"] = ("Lade Update herunter … {0} %", "Downloading update … {0} %"),
+        ["Update.Starting"] = ("Update wird installiert – ZERO startet gleich neu …", "Installing update – ZERO restarts shortly …"),
     };
 }

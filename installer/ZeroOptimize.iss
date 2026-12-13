@@ -83,12 +83,19 @@ Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; WorkingDir: "{app
 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; WorkingDir: "{app}"; Flags: nowait postinstall skipifsilent
+; Update aus ZERO heraus (/relaunch=1): nach dem stillen Update automatisch neu starten
+Filename: "{app}\{#AppExe}"; WorkingDir: "{app}"; Flags: nowait; Check: IsRelaunch
 
 [UninstallDelete]
 ; Nur Dateien, die das Programm selbst im Installationsordner anlegen koennte (z. B. portabler Modus)
 Type: files; Name: "{app}\zero.portable"
 
 [Code]
+function IsRelaunch(): Boolean;
+begin
+  Result := ExpandConstant('{param:relaunch|0}') = '1';
+end;
+
 function PrevVersion(): String;
 var
   Key: String;
@@ -105,7 +112,7 @@ var
 begin
   Result := True;
   Prev := PrevVersion();
-  if (Prev <> '') and not WizardSilent then
+  if (Prev <> '') and not WizardSilent and not IsRelaunch() then
     MsgBox(FmtMessage(CustomMessage('Upgrade'), [Prev]), mbInformation, MB_OK);
 end;
 

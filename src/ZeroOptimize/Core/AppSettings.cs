@@ -53,7 +53,7 @@ public sealed class AppSettings
     public bool RunInBackground { get; set; }
     public bool MinimizeToTray { get; set; }
     public bool CheckForUpdates { get; set; }
-    public string UpdateRepository { get; set; } = "";
+    public string UpdateRepository { get; set; } = UpdateChecker.DefaultRepository;
     public bool AutoAnalysis { get; set; } = true;
     public bool Notifications { get; set; } = true;
     public RestorePointPolicy RestorePoints { get; set; } = RestorePointPolicy.MajorChanges;

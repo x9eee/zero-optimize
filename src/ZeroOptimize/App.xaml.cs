@@ -120,8 +120,8 @@ public partial class App : Application
             var ctx = await SystemContext.BuildAsync();
             TweakEngine.Instance.Rebuild(ctx);
             if (AppSettings.Current.AutoAnalysis) _ = AnalysisEngine.RunAsync(null, includeNetwork: false);
-            if (AppSettings.Current.CheckForUpdates && await UpdateChecker.CheckAsync() is { } u)
-                Notifier.Show(Loc.F("Update.Available", u.Version), ToastKind.Info);
+            if (AppSettings.Current.CheckForUpdates && await UpdateChecker.CheckAsync() is { State: UpdateChecker.State.Available } u)
+                Notifier.Show(Loc.F("Update.AvailableToast", u.Version), ToastKind.Info);
         }
         catch (Exception ex) { Log.Error("Initialisierung nach Login fehlgeschlagen", ex); }
     }

@@ -249,7 +249,7 @@ public partial class SettingsPage : PageBase, INavigable
     public bool AutoAnalysis { get => S.AutoAnalysis; set { S.AutoAnalysis = value; AppSettings.Save(); Raise(); } }
     public bool ConfirmMajor { get => S.ConfirmMajorChanges; set { S.ConfirmMajorChanges = value; AppSettings.Save(); Raise(); } }
     public bool CheckUpdates { get => S.CheckForUpdates; set { S.CheckForUpdates = value; AppSettings.Save(); Raise(); } }
-    public string UpdateRepo { get => S.UpdateRepository; set { S.UpdateRepository = value.Trim(); AppSettings.Save(); Raise(); Raise(nameof(HasRepo)); } }
+    public string UpdateRepo { get => string.IsNullOrWhiteSpace(S.UpdateRepository) ? UpdateChecker.DefaultRepository : S.UpdateRepository; set { S.UpdateRepository = value.Trim(); AppSettings.Save(); Raise(); Raise(nameof(HasRepo)); } }
     public string UpdateStatus { get; private set; } = Loc.F("Set.CurrentVersion", UpdateChecker.Current.ToString(3));
     public string OverlayHotkey => S.Overlay.Hotkey;
     public bool BenchGpu { get => S.BenchmarkGpu; set { S.BenchmarkGpu = value; AppSettings.Save(); Raise(); } }
@@ -276,14 +276,46 @@ public partial class SettingsPage : PageBase, INavigable
         S.BenchmarkDuration = Enum.Parse<BenchmarkDuration>(t); AppSettings.Save();
     }
 
+    private bool _updating;
     private async void CheckUpdate_Click(object sender, RoutedEventArgs e)
     {
-        if (string.IsNullOrWhiteSpace(S.UpdateRepository)) { UpdateStatus = Loc.T("Set.NoRepo"); Raise(nameof(UpdateStatus)); return; }
-        UpdateStatus = Loc.T("Set.Checking"); Raise(nameof(UpdateStatus));
+        if (_updating) return;
+        void Status(string s) { UpdateStatus = s; Raise(nameof(UpdateStatus)); }
+        Status(Loc.T("Set.Checking"));
         var u = await UpdateChecker.CheckAsync();
-        UpdateStatus = u == null ? Loc.F("Set.UpToDate", UpdateChecker.Current.ToString(3)) : Loc.F("Update.Available", u.Version);
-        Raise(nameof(UpdateStatus));
-        if (u != null && ZeroDialog.Confirm(Loc.T("Set.Updates"), Loc.F("Update.Open", u.Version), ok: Loc.T("Update.OpenButton")).Ok) Shell.OpenUrl(u.Url);
+        switch (u.State)
+        {
+            case UpdateChecker.State.UpToDate: Status(Loc.F("Set.UpToDate", UpdateChecker.Current.ToString(3))); Notifier.Success(UpdateStatus); return;
+            case UpdateChecker.State.NoRelease: Status(Loc.F("Update.NoRelease", UpdateChecker.Repository)); return;
+            case UpdateChecker.State.Error: Status(Loc.F("Update.Error", u.Error ?? "")); return;
+        }
+        Status(Loc.F("Update.Available", u.Version));
+        // Nicht ueber das Setup installiert (portable EXE) oder kein Setup im Release: Release-Seite oeffnen
+        if (!UpdateChecker.IsInstalled || u.AssetUrl == null)
+        {
+            var msg = u.AssetUrl == null ? Loc.F("Update.NoAsset", u.Version) : Loc.F("Update.Portable", u.Version);
+            if (ZeroDialog.Confirm(Loc.T("Set.Updates"), msg, ok: Loc.T("Update.OpenButton")).Ok) Shell.OpenUrl(u.Url);
+            return;
+        }
+        if (!ZeroDialog.Confirm(Loc.T("Set.Updates"), Loc.F("Update.Install", u.Version, UpdateChecker.Current.ToString(3), Fmt.Bytes(u.AssetSize)),
+                                new[] { Loc.T("Update.InstallDetail1"), Loc.T("Update.InstallDetail2") }, Loc.T("Update.InstallButton")).Ok) return;
+        _updating = true;
+        try
+        {
+            var prog = new Progress<double>(p => Status(Loc.F("Update.Downloading", (p * 100).ToString("0"))));
+            var setup = await UpdateChecker.DownloadAsync(u, prog, CancellationToken.None);
+            Status(Loc.T("Update.Starting"));
+            UpdateChecker.RunInstaller(setup);
+            await Task.Delay(400);
+            Application.Current.Shutdown();
+        }
+        catch (Exception ex)
+        {
+            Log.Error("Update fehlgeschlagen", ex);
+            Status(Loc.F("Update.Error", ex.Message));
+            ZeroDialog.Error(Loc.T("Set.Updates"), ex.Message);
+        }
+        finally { _updating = false; }
     }
 
     private void EditOverlay_Click(object sender, RoutedEventArgs e) => MainWindow.Instance?.Navigate("extras", "overlay");

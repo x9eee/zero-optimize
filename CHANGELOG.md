@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an ZERO OPTIMIZE. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [2.1.1] – 2026-12-14
+
+### Behoben / Verbessert
+- **Updates funktionieren jetzt richtig:** Standard-Repository `x9eee/zero-optimize`; „Auf Updates prüfen“ unterscheidet aktuell / Update verfügbar / noch kein Release / Fehler. Ein Update wird nach Bestätigung heruntergeladen, auf Größe und SHA-256 geprüft, still installiert und ZERO danach automatisch neu gestartet. Einstellungen, Lizenz und Sicherungen bleiben erhalten.
+- Neuer Menüpunkt **Speicher** (Speicher-Analyse).
+
 ## [2.1.0] – 2026-12-12
 
 ### Hinzugefügt
