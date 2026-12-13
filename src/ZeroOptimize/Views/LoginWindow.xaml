@@ -1,0 +1,115 @@
+<Window x:Class="ZeroOptimize.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="clr-namespace:ZeroOptimize.UI.Controls"
+        xmlns:l="clr-namespace:ZeroOptimize.Localization"
+        Title="ZERO OPTIMIZE" Width="1060" Height="660" WindowStartupLocation="CenterScreen" ResizeMode="CanMinimize"
+        Background="{DynamicResource Brush.Bg}" FontFamily="{DynamicResource Font.Sans}" Foreground="{DynamicResource Brush.Text}"
+        TextOptions.TextFormattingMode="Ideal" UseLayoutRounding="True" Icon="/Assets/zero.ico">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="44" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+    <Grid>
+        <c:AnimatedBackground/>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.12*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Markenbereich -->
+            <Grid Margin="56,56,24,40">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <c:ZeroLogo x:Name="Logo" Height="150" HorizontalAlignment="Left" Margin="-6,0,0,0" LogoBrush="{DynamicResource Brush.Logo}" SubBrush="{DynamicResource Brush.Chrome}"/>
+                <StackPanel Grid.Row="1" Margin="2,22,0,0">
+                    <TextBlock Text="{l:T Login.Tagline}" Style="{StaticResource Text.H1}" FontSize="26"/>
+                    <Border Height="2" Width="120" HorizontalAlignment="Left" Margin="0,10,0,0" CornerRadius="1" Background="{DynamicResource Brush.GlowLine}" Effect="{DynamicResource Effect.GlowSoft}"/>
+                </StackPanel>
+                <StackPanel Grid.Row="2" Margin="2,28,0,0" VerticalAlignment="Top">
+                    <StackPanel.Resources>
+                        <Style TargetType="TextBlock" BasedOn="{StaticResource Text.Body}"><Setter Property="Margin" Value="14,0,0,0"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+                    </StackPanel.Resources>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                        <Border Style="{StaticResource IconBox}"><c:Icon Data="{x:Static c:Icons.Pulse}" Foreground="{DynamicResource Brush.Accent}"/></Border>
+                        <TextBlock Text="{l:T Login.Feature1}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                        <Border Style="{StaticResource IconBox}"><c:Icon Data="{x:Static c:Icons.Spark}" Foreground="{DynamicResource Brush.Accent}"/></Border>
+                        <TextBlock Text="{l:T Login.Feature2}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                        <Border Style="{StaticResource IconBox}"><c:Icon Data="{x:Static c:Icons.Undo}" Foreground="{DynamicResource Brush.Accent}"/></Border>
+                        <TextBlock Text="{l:T Login.Feature3}"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Style="{StaticResource IconBox}"><c:Icon Data="{x:Static c:Icons.Gamepad}" Foreground="{DynamicResource Brush.Accent}"/></Border>
+                        <TextBlock Text="{l:T Login.Feature4}"/>
+                    </StackPanel>
+                </StackPanel>
+                <TextBlock Grid.Row="3" x:Name="VersionText" Style="{StaticResource Text.Caption}"/>
+            </Grid>
+
+            <!-- Login-Karte -->
+            <Border Grid.Column="1" Style="{StaticResource Card.Hero}" Margin="10,60,52,44" Padding="34,30">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <StackPanel>
+                        <c:LogoMark Width="54" Height="54" HorizontalAlignment="Left" RingBrush="{DynamicResource Brush.Logo}" ZBrush="{DynamicResource Brush.Text}" Plate="{DynamicResource Brush.IconBox}"/>
+                        <TextBlock Margin="0,16,0,4" Text="{l:T Login.Welcome}" Style="{StaticResource Text.H1}"/>
+                        <TextBlock Text="{l:T Login.Subtitle}" Style="{StaticResource Text.Body}"/>
+                    </StackPanel>
+                    <Border Grid.Row="1" Margin="0,22,0,18" Background="{DynamicResource Brush.Inset}" CornerRadius="12" Padding="4" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1">
+                        <UniformGrid Columns="2">
+                            <RadioButton x:Name="TabLicense" Style="{StaticResource Segment}" IsChecked="True" Content="{l:T Login.TabLicense}" Checked="Tab_Checked"/>
+                            <RadioButton x:Name="TabAdmin" Style="{StaticResource Segment}" Content="{l:T Login.TabAdmin}" Checked="Tab_Checked"/>
+                        </UniformGrid>
+                    </Border>
+                    <Grid Grid.Row="2">
+                        <StackPanel x:Name="LicensePanel">
+                            <TextBlock Text="{l:T Login.LicenseKey}" Style="{StaticResource Text.Label}" Margin="0,0,0,6"/>
+                            <TextBox x:Name="LicenseBox" Height="96" TextWrapping="Wrap" AcceptsReturn="False" VerticalContentAlignment="Top"
+                                     FontFamily="{DynamicResource Font.Mono}" FontSize="12" Tag="ZERO-XXXXX-XXXXX-…" KeyDown="Input_KeyDown"/>
+                            <Button Style="{StaticResource Btn.Link}" HorizontalAlignment="Right" Margin="0,10,0,0" Content="{l:T Login.Paste}" Click="Paste_Click"/>
+                        </StackPanel>
+                        <StackPanel x:Name="AdminPanel" Visibility="Collapsed">
+                            <TextBlock x:Name="AdminLabel" Text="{l:T Login.AdminKey}" Style="{StaticResource Text.Label}" Margin="0,0,0,6"/>
+                            <PasswordBox x:Name="AdminBox" KeyDown="Input_KeyDown"/>
+                            <StackPanel x:Name="SetupPanel" Visibility="Collapsed" Margin="0,12,0,0">
+                                <TextBlock Text="{l:T Login.AdminKeyRepeat}" Style="{StaticResource Text.Label}" Margin="0,0,0,6"/>
+                                <PasswordBox x:Name="AdminBox2" KeyDown="Input_KeyDown"/>
+                                <TextBlock Margin="0,10,0,0" Text="{l:T Login.SetupHint}" Style="{StaticResource Text.Caption}"/>
+                            </StackPanel>
+                            <TextBlock Margin="0,12,0,0" Text="{l:T Login.AdminHint}" Style="{StaticResource Text.Caption}"/>
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel Grid.Row="3">
+                        <Grid Margin="0,0,0,14">
+                            <CheckBox x:Name="RememberBox" Style="{StaticResource Check}" Content="{l:T Login.Remember}"/>
+                            <TextBlock x:Name="RememberHint" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource Text.Caption}" Text="{l:T Login.RememberHint}"/>
+                        </Grid>
+                        <Border x:Name="ErrorBox" Visibility="Collapsed" Background="{DynamicResource Brush.DangerSoft}" CornerRadius="9" Padding="12,9" Margin="0,0,0,12">
+                            <TextBlock x:Name="ErrorText" Foreground="{DynamicResource Brush.Danger}" TextWrapping="Wrap" FontSize="12.5"/>
+                        </Border>
+                        <Button x:Name="LoginButton" Style="{StaticResource Btn.Primary}" Height="46" FontSize="14" Click="Login_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <c:Spinner x:Name="Busy" Width="18" Height="18" Brush="White" Margin="0,0,10,0" Visibility="Collapsed"/>
+                                <TextBlock x:Name="LoginText" Text="{l:T Login.Button}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <TextBlock Margin="0,14,0,0" HorizontalAlignment="Center" Text="{l:T Login.Offline}" Style="{StaticResource Text.Caption}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Fenstertasten -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" WindowChrome.IsHitTestVisibleInChrome="True">
+            <ComboBox x:Name="LangBox" Width="78" Margin="0,6,10,0" MinHeight="30" SelectionChanged="Lang_Changed">
+                <ComboBoxItem Content="DE" Tag="de"/>
+                <ComboBoxItem Content="EN" Tag="en"/>
+            </ComboBox>
+            <Button Style="{StaticResource Btn.Window}" Tag="{x:Static c:Icons.Minimize}" Click="Min_Click"/>
+            <Button Style="{StaticResource Btn.WindowClose}" Tag="{x:Static c:Icons.X}" Click="Close_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

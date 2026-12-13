@@ -1,0 +1,369 @@
+<ui:PageBase x:Class="ZeroOptimize.Views.Pages.BackgroundPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:ZeroOptimize.UI"
+             xmlns:c="clr-namespace:ZeroOptimize.UI.Controls"
+             xmlns:l="clr-namespace:ZeroOptimize.Localization">
+    <ui:PageBase.Resources>
+        <!-- Kennzahl-Kachel -->
+        <Style x:Key="StatTile" TargetType="Border" BasedOn="{StaticResource Card}">
+            <Setter Property="Padding" Value="14,12"/>
+            <Setter Property="Margin" Value="0,0,12,0"/>
+        </Style>
+        <Style x:Key="StatValue" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource Font.Display}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="23"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Text}"/>
+            <Setter Property="Margin" Value="0,8,0,0"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+    </ui:PageBase.Resources>
+
+    <ScrollViewer x:Name="PageScroll" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+    <Grid Margin="30,0,24,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ================= Kennzahlen ================= -->
+        <UniformGrid Columns="6" Margin="0,0,-12,16">
+            <Border Style="{StaticResource StatTile}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Style="{StaticResource IconBox}" Width="28" Height="28" CornerRadius="9"><c:Icon Data="{x:Static c:Icons.Layers}" Width="14" Height="14" Foreground="{DynamicResource Brush.Accent}"/></Border>
+                        <TextBlock Text="{l:T Bg.Stat.Processes}" Style="{StaticResource Text.Label}" Margin="9,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding StatProcesses}" Style="{StaticResource StatValue}"/>
+                    <TextBlock Text="{Binding StatProcessesSub}" Style="{StaticResource Text.Caption}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource StatTile}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Style="{StaticResource IconBox}" Width="28" Height="28" CornerRadius="9"><c:Icon Data="{x:Static c:Icons.Cpu}" Width="14" Height="14" Foreground="{DynamicResource Brush.Accent}"/></Border>
+                        <TextBlock Text="CPU" Style="{StaticResource Text.Label}" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding StatCpu}" Style="{StaticResource StatValue}"/>
+                    <ProgressBar Value="{Binding CpuValue, Mode=OneWay}" Maximum="100" Margin="0,9,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource StatTile}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Style="{StaticResource IconBox}" Width="28" Height="28" CornerRadius="9"><c:Icon Data="{x:Static c:Icons.Ram}" Width="14" Height="14" Foreground="{DynamicResource Brush.Accent}"/></Border>
+                        <TextBlock Text="RAM" Style="{StaticResource Text.Label}" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding StatRam}" Style="{StaticResource StatValue}"/>
+                    <ProgressBar Value="{Binding RamValue, Mode=OneWay}" Maximum="100" Margin="0,9,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource StatTile}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Style="{StaticResource IconBox}" Width="28" Height="28" CornerRadius="9"><c:Icon Data="{x:Static c:Icons.Pulse}" Width="14" Height="14" Foreground="{DynamicResource Brush.Accent}"/></Border>
+                        <TextBlock Text="{l:T Bg.Stat.Load}" Style="{StaticResource Text.Label}" Margin="9,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding StatLoad}" Style="{StaticResource StatValue}"/>
+                    <TextBlock Text="{Binding StatLoadSub}" Style="{StaticResource Text.Caption}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource StatTile}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Style="{StaticResource IconBox}" Width="28" Height="28" CornerRadius="9"><c:Icon Data="{x:Static c:Icons.Spark}" Width="14" Height="14" Foreground="{DynamicResource Brush.Accent2}"/></Border>
+                        <TextBlock Text="{l:T Bg.Stat.Opportunities}" Style="{StaticResource Text.Label}" Margin="9,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding StatOpportunities}" Style="{StaticResource StatValue}" Foreground="{DynamicResource Brush.Accent2}"/>
+                    <TextBlock Text="{Binding StatOpportunitiesSub}" Style="{StaticResource Text.Caption}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource StatTile}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Style="{StaticResource IconBox}" Width="28" Height="28" CornerRadius="9"><c:Icon Data="{x:Static c:Icons.CheckCircle}" Width="14" Height="14" Foreground="{DynamicResource Brush.Success}"/></Border>
+                        <TextBlock Text="{l:T Bg.Stat.Optimized}" Style="{StaticResource Text.Label}" Margin="9,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding StatOptimized}" Style="{StaticResource StatValue}" Foreground="{DynamicResource Brush.Success}"/>
+                    <TextBlock Text="{Binding StatOptimizedSub}" Style="{StaticResource Text.Caption}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- ================= Aktionen + Gaming Mode + Vorher/Nachher ================= -->
+        <Grid Grid.Row="1" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="1.35*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="1*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="1*"/></Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource Card.Hero}" Padding="20,18">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Style="{StaticResource IconBox}" Width="34" Height="34"><c:Icon Data="{x:Static c:Icons.Rocket}" Width="18" Height="18" Foreground="{DynamicResource Brush.Accent}"/></Border>
+                        <TextBlock Text="{l:T Bg.OptimizeTitle}" Style="{StaticResource Text.H2}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Grid.Row="1" Text="{l:T Bg.OptimizeText}" Style="{StaticResource Text.Body}" TextWrapping="Wrap" Margin="0,10,0,14" Foreground="{DynamicResource Brush.Text2}"/>
+                    <StackPanel Grid.Row="2" VerticalAlignment="Bottom">
+                        <Button x:Name="OptimizeButton" Style="{StaticResource Btn.Primary}" Height="44" HorizontalAlignment="Stretch" Click="Optimize_Click" IsEnabled="{Binding NotBusy}">
+                            <StackPanel Orientation="Horizontal">
+                                <c:Spinner Width="15" Height="15" Brush="White" Margin="0,0,9,0" Visibility="{Binding Busy, Converter={StaticResource Vis}}"/>
+                                <c:Icon Data="{x:Static c:Icons.Bolt}" Width="15" Height="15" Foreground="{DynamicResource Brush.OnAccent}" Margin="0,0,9,0" Visibility="{Binding Busy, Converter={StaticResource Vis}, ConverterParameter=invert}"/>
+                                <TextBlock Text="{l:T Bg.Optimize}" FontSize="14"/>
+                            </StackPanel>
+                        </Button>
+                        <UniformGrid Columns="2" Margin="0,10,0,0">
+                            <Button Style="{StaticResource Btn.Secondary}" Margin="0,0,5,0" Click="Analyze_Click" IsEnabled="{Binding NotBusy}">
+                                <StackPanel Orientation="Horizontal"><c:Icon Data="{x:Static c:Icons.Search}" Width="13" Height="13" Margin="0,0,7,0" Foreground="{DynamicResource Brush.Text}"/><TextBlock Text="{l:T Bg.Analyze}"/></StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource Btn.Secondary}" Margin="5,0,0,0" Click="Restore_Click" IsEnabled="{Binding CanRestore}">
+                                <StackPanel Orientation="Horizontal"><c:Icon Data="{x:Static c:Icons.Undo}" Width="13" Height="13" Margin="0,0,7,0" Foreground="{DynamicResource Brush.Text}"/><TextBlock Text="{l:T Bg.Restore}"/></StackPanel>
+                            </Button>
+                        </UniformGrid>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Gaming Mode -->
+            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="18,16">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <Grid>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource IconBox}" Width="34" Height="34"><c:Icon Data="{x:Static c:Icons.Gamepad}" Width="18" Height="18" Foreground="{DynamicResource Brush.Accent}"/></Border>
+                            <TextBlock Text="Gaming Mode" Style="{StaticResource Text.H2}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <Border Style="{StaticResource Chip}" HorizontalAlignment="Right" Background="{Binding GmChipBg}">
+                            <TextBlock Text="{Binding GmChip}" FontSize="11" FontWeight="Bold" Foreground="{Binding GmChipFg}"/>
+                        </Border>
+                    </Grid>
+                    <TextBlock Grid.Row="1" Text="{Binding GmStatus}" Style="{StaticResource Text.Body}" TextWrapping="Wrap" Margin="0,10,0,10" Foreground="{DynamicResource Brush.Text2}"/>
+                    <StackPanel Grid.Row="2" VerticalAlignment="Top">
+                        <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding GmAuto}" Margin="0,2,0,8">
+                            <TextBlock Text="{l:T Bg.GmAuto}" FontSize="12.5" TextWrapping="Wrap"/>
+                        </CheckBox>
+                        <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding GmLowerBackground}">
+                            <TextBlock Text="{l:T Bg.GmLower}" FontSize="12.5" TextWrapping="Wrap"/>
+                        </CheckBox>
+                    </StackPanel>
+                    <Grid Grid.Row="3" Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <Button Style="{StaticResource Btn.Primary}" Click="GameMode_Click">
+                            <TextBlock Text="{Binding GmButton}"/>
+                        </Button>
+                        <Button Grid.Column="1" Style="{StaticResource Btn.Icon}" Margin="8,0,0,0" ToolTip="{l:T Bg.GmSettings}" Click="GmSettings_Click">
+                            <c:Icon Data="{x:Static c:Icons.Gear}" Width="16" Height="16" Foreground="{DynamicResource Brush.Text}"/>
+                        </Button>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Vorher / Nachher -->
+            <Border Grid.Column="4" Style="{StaticResource Card}" Padding="18,16">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Style="{StaticResource IconBox}" Width="34" Height="34"><c:Icon Data="{x:Static c:Icons.Chart}" Width="18" Height="18" Foreground="{DynamicResource Brush.Accent}"/></Border>
+                        <TextBlock Text="{l:T Bg.BeforeAfter}" Style="{StaticResource Text.H2}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding BaWhen}" Style="{StaticResource Text.Caption}" Margin="0,8,0,8"/>
+                    <ItemsControl ItemsSource="{Binding BaRows}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,5">
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Label}" FontSize="12.5" Foreground="{DynamicResource Brush.Text2}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Style="{StaticResource Text.Mono}" VerticalAlignment="Center">
+                                        <Run Text="{Binding Before, Mode=OneWay}" Foreground="{DynamicResource Brush.Text2}"/><Run Text="  →  " Foreground="{DynamicResource Brush.Text3}"/><Run Text="{Binding After, Mode=OneWay}" Foreground="{DynamicResource Brush.Text}"/>
+                                    </TextBlock>
+                                    <Border Grid.Column="2" Style="{StaticResource Chip}" Margin="10,0,0,0" Background="{Binding DeltaBg}" MinWidth="58">
+                                        <TextBlock Text="{Binding Delta}" FontSize="11" FontWeight="Bold" Foreground="{Binding DeltaFg}" HorizontalAlignment="Center"/>
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{l:T Bg.NoRunYet}" Style="{StaticResource Text.Caption}" TextWrapping="Wrap" Visibility="{Binding NoRunYet, Converter={StaticResource Vis}}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ================= Prozesse / Analyse ================= -->
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Grid Margin="0,0,0,12">
+                <StackPanel Orientation="Horizontal">
+                    <Border Background="{DynamicResource Brush.Inset}" CornerRadius="12" Padding="4" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton Style="{StaticResource Segment}" Content="{l:T Bg.Tab.Processes}" IsChecked="{Binding TabProcesses}"/>
+                            <RadioButton Style="{StaticResource Segment}" IsChecked="{Binding TabAnalysis}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{l:T Bg.Tab.Analysis}"/>
+                                    <Border Style="{StaticResource Chip}" Margin="8,-2,0,-2" Padding="6,1" Visibility="{Binding HasOps, Converter={StaticResource Vis}}">
+                                        <TextBlock Text="{Binding OpsCount}" FontSize="10.5" Foreground="{DynamicResource Brush.Accent}"/>
+                                    </Border>
+                                </StackPanel>
+                            </RadioButton>
+                        </StackPanel>
+                    </Border>
+                    <TextBox Width="230" Margin="12,0,0,0" Tag="{l:T Info.SearchProcess}" Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged}" Visibility="{Binding TabProcesses, Converter={StaticResource Vis}}"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Visibility="{Binding TabProcesses, Converter={StaticResource Vis}}">
+                    <Border Background="{DynamicResource Brush.Inset}" CornerRadius="12" Padding="4" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Margin="0,0,10,0">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton Style="{StaticResource Segment}" Content="{l:T Bg.Filter.All}" IsChecked="{Binding FilterAll}" GroupName="bgf"/>
+                            <RadioButton Style="{StaticResource Segment}" Content="{l:T Bg.Filter.Background}" IsChecked="{Binding FilterBackground}" GroupName="bgf"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{DynamicResource Brush.Inset}" CornerRadius="12" Padding="4" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Margin="0,0,10,0">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton Style="{StaticResource Segment}" Content="CPU" IsChecked="{Binding SortCpu}" GroupName="bgs"/>
+                            <RadioButton Style="{StaticResource Segment}" Content="RAM" IsChecked="{Binding SortRam}" GroupName="bgs"/>
+                            <RadioButton Style="{StaticResource Segment}" Content="{l:T Bg.Col.Disk}" IsChecked="{Binding SortDisk}" GroupName="bgs"/>
+                            <RadioButton Style="{StaticResource Segment}" Content="{l:T Info.Col.Name}" IsChecked="{Binding SortName}" GroupName="bgs"/>
+                        </StackPanel>
+                    </Border>
+                    <Button Style="{StaticResource Btn.Danger}" Content="{l:T Info.EndProcess}" Click="End_Click" IsEnabled="{Binding CanEndSelected}"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Prozesstabelle -->
+            <Grid Grid.Row="1" Visibility="{Binding TabProcesses, Converter={StaticResource Vis}}">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <Grid Margin="18,0,32,6">
+                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="130"/><ColumnDefinition Width="70"/><ColumnDefinition Width="92"/><ColumnDefinition Width="92"/><ColumnDefinition Width="150"/></Grid.ColumnDefinitions>
+                    <TextBlock Text="{l:T Info.Col.Name}" Style="{StaticResource Text.Label}"/>
+                    <TextBlock Grid.Column="1" Text="{l:T Bg.Col.Category}" Style="{StaticResource Text.Label}"/>
+                    <TextBlock Grid.Column="2" Text="CPU" Style="{StaticResource Text.Label}"/>
+                    <TextBlock Grid.Column="3" Text="RAM" Style="{StaticResource Text.Label}"/>
+                    <TextBlock Grid.Column="4" Text="{l:T Bg.Col.Disk}" Style="{StaticResource Text.Label}"/>
+                    <TextBlock Grid.Column="5" Text="{l:T Bg.Col.Verdict}" Style="{StaticResource Text.Label}"/>
+                </Grid>
+                <Border Grid.Row="1" Style="{StaticResource Card}" Padding="6">
+                    <ListBox x:Name="ProcList" Style="{StaticResource PlainList}" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}"
+                             ScrollViewer.VerticalScrollBarVisibility="Disabled" ScrollViewer.CanContentScroll="False" PreviewMouseWheel="Nested_PreviewMouseWheel">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="6,6" ToolTip="{Binding Reason}">
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="130"/><ColumnDefinition Width="70"/><ColumnDefinition Width="92"/><ColumnDefinition Width="92"/><ColumnDefinition Width="150"/></Grid.ColumnDefinitions>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Grid Width="20" Height="20" Margin="0,0,10,0">
+                                            <Border CornerRadius="5" Background="{DynamicResource Brush.Inset}"/>
+                                            <Image Source="{Binding Icon}" Width="18" Height="18" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                        </Grid>
+                                        <TextBlock Text="{Binding Name}" FontSize="12.5" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="220"/>
+                                        <TextBlock Text="{Binding CountText}" Style="{StaticResource Text.Caption}" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="{Binding Title}" Style="{StaticResource Text.Caption}" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="200"/>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding CategoryText}" FontSize="12" Foreground="{DynamicResource Brush.Text2}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding Cpu}" Style="{StaticResource Text.Mono}" Foreground="{Binding CpuBrush}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding Ram}" Style="{StaticResource Text.Mono}" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="4" Text="{Binding Disk}" Style="{StaticResource Text.Mono}" VerticalAlignment="Center"/>
+                                    <Border Grid.Column="5" Style="{StaticResource Chip}" Background="{Binding VerdictBg}" HorizontalAlignment="Left">
+                                        <StackPanel Orientation="Horizontal">
+                                            <c:Icon Data="{x:Static c:Icons.Lock}" Width="10" Height="10" Margin="0,0,5,0" Foreground="{Binding VerdictFg}" Visibility="{Binding Locked, Converter={StaticResource Vis}}"/>
+                                            <TextBlock Text="{Binding VerdictText}" FontSize="10.5" FontWeight="SemiBold" Foreground="{Binding VerdictFg}"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Border>
+            </Grid>
+
+            <!-- Analyse / Auswahl / Ergebnis -->
+            <Border x:Name="AnalysisPanel" Grid.Row="1" Style="{StaticResource Card}" Padding="18,16" MinHeight="380" Visibility="{Binding TabAnalysis, Converter={StaticResource Vis}}">
+                <Grid>
+                    <!-- leer -->
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="{Binding ShowEmpty, Converter={StaticResource Vis}}" MaxWidth="460">
+                        <Border Style="{StaticResource IconBox}" Width="52" Height="52" CornerRadius="16" HorizontalAlignment="Center"><c:Icon Data="{x:Static c:Icons.Search}" Width="24" Height="24" Foreground="{DynamicResource Brush.Accent}"/></Border>
+                        <TextBlock Text="{Binding EmptyText}" Style="{StaticResource Text.Body}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,14,0,0" Foreground="{DynamicResource Brush.Text2}"/>
+                    </StackPanel>
+
+                    <!-- Auswahl -->
+                    <Grid Visibility="{Binding ShowReview, Converter={StaticResource Vis}}">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <Grid Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock Text="{Binding ReviewTitle}" Style="{StaticResource Text.H3}"/>
+                                <TextBlock Text="{l:T Bg.ReviewHint}" Style="{StaticResource Text.Caption}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                                <Button Style="{StaticResource Btn.Link}" Content="{l:T Bg.SelectRecommended}" Click="SelectRecommended_Click" Margin="0,0,14,0"/>
+                                <Button Style="{StaticResource Btn.Link}" Content="{l:T Bg.SelectNone}" Click="SelectNone_Click"/>
+                            </StackPanel>
+                        </Grid>
+                            <ItemsControl Grid.Row="1" ItemsSource="{Binding Ops}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{DynamicResource Brush.Inset}" CornerRadius="12" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Padding="14,11" Margin="0,0,0,8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <CheckBox Style="{StaticResource Check}" IsChecked="{Binding IsChecked}" VerticalAlignment="Top" Margin="0,2,12,0"/>
+                                                <StackPanel Grid.Column="1">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                        <Border Style="{StaticResource Chip}" Margin="10,0,0,0" Padding="7,1"><TextBlock Text="{Binding KindText}" FontSize="10.5" Foreground="{DynamicResource Brush.Accent}"/></Border>
+                                                        <Border Style="{StaticResource Chip}" Margin="6,0,0,0" Padding="7,1" Background="{DynamicResource Brush.SuccessSoft}" Visibility="{Binding Preselected, Converter={StaticResource Vis}}">
+                                                            <TextBlock Text="{l:T Rec.Recommended}" FontSize="10.5" Foreground="{DynamicResource Brush.Success}"/>
+                                                        </Border>
+                                                        <Border Style="{StaticResource Chip}" Margin="6,0,0,0" Padding="7,1" Background="{DynamicResource Brush.WarningSoft}" Visibility="{Binding NeedsAdmin, Converter={StaticResource Vis}}">
+                                                            <TextBlock Text="{l:T Tweak.AdminNeeded}" FontSize="10.5" Foreground="{DynamicResource Brush.Warning}"/>
+                                                        </Border>
+                                                    </StackPanel>
+                                                    <TextBlock Text="{Binding Detail}" FontSize="12" Foreground="{DynamicResource Brush.Text2}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="2" Text="{Binding Impact}" Style="{StaticResource Text.Mono}" FontSize="11.5" Foreground="{DynamicResource Brush.Text2}" Margin="14,2,0,0" VerticalAlignment="Top" TextAlignment="Right" MaxWidth="190" TextWrapping="Wrap"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        <Grid Grid.Row="2" Margin="0,12,0,0">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <c:Icon Data="{x:Static c:Icons.Shield}" Width="14" Height="14" Foreground="{DynamicResource Brush.Success}"/>
+                                <TextBlock Text="{l:T Bg.SafetyNote}" Style="{StaticResource Text.Caption}" Margin="8,0,0,0" TextWrapping="Wrap" MaxWidth="520"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Style="{StaticResource Btn.Ghost}" Content="{l:T Common.Cancel}" Click="CancelReview_Click" Margin="0,0,10,0"/>
+                                <Button Style="{StaticResource Btn.Primary}" Click="ApplySelection_Click" IsEnabled="{Binding CanApplySelection}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <c:Spinner Width="14" Height="14" Brush="White" Margin="0,0,8,0" Visibility="{Binding Busy, Converter={StaticResource Vis}}"/>
+                                        <TextBlock Text="{Binding ApplyText}"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+
+                    <!-- Ergebnis -->
+                    <Grid Visibility="{Binding ShowResult, Converter={StaticResource Vis}}">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource IconBox}" Width="40" Height="40" CornerRadius="12" Background="{DynamicResource Brush.SuccessSoft}"><c:Icon Data="{x:Static c:Icons.CheckCircle}" Width="20" Height="20" Foreground="{DynamicResource Brush.Success}"/></Border>
+                            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding ResultTitle}" Style="{StaticResource Text.H3}"/>
+                                <TextBlock Text="{Binding ResultSub}" Style="{StaticResource Text.Caption}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </StackPanel>
+                            <ItemsControl Grid.Row="1" Margin="0,12,0,0" ItemsSource="{Binding ResultLines}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" Margin="0,3">
+                                            <c:Icon Data="{Binding Icon}" Width="13" Height="13" Foreground="{Binding Brush}" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding Text}" FontSize="12.5" Margin="9,0,0,0" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                            <Button Style="{StaticResource Btn.Secondary}" Content="{l:T Bg.Restore}" Click="Restore_Click" IsEnabled="{Binding CanRestore}" Margin="0,0,10,0"/>
+                            <Button Style="{StaticResource Btn.Primary}" Content="{l:T Bg.AnalyzeAgain}" Click="Analyze_Click" IsEnabled="{Binding NotBusy}"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+    </ScrollViewer>
+</ui:PageBase>

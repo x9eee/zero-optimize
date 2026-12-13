@@ -1,0 +1,23 @@
+# Build-Ausgaben
+bin/
+obj/
+build/
+release/
+publish/
+*.user
+.vs/
+.vscode/
+*.binlog
+
+# Laufzeitdaten (portabler Modus)
+ZeroData/
+zero.portable
+
+# Geheime / lokale Dateien - NIE committen
+src/ZeroOptimize/Config/admin-seed.json
+LIZENZ-TEST.txt
+*.pfx
+*.snk
+
+# Eigene Game-Cover (urheberrechtlich geschützte Bilder, nur privat)
+src/ZeroOptimize/Assets/Covers/

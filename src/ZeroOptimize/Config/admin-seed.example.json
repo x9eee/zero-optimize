@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "kdfIterations": 600000,
+  "hashSalt": "<Base64, 16 Byte>",
+  "hash": "<Base64 PBKDF2-SHA256 des Admin-Keys>",
+  "encSalt": "<Base64, 16 Byte>",
+  "nonce": "<Base64, 12 Byte>",
+  "cipher": "<Base64 AES-256-GCM-verschluesselter PKCS#8-Signaturschluessel>",
+  "tag": "<Base64, 16 Byte>",
+  "publicKey": "<Base64 SubjectPublicKeyInfo (ECDSA P-256)>"
+}

@@ -1,0 +1,56 @@
+name: Release
+
+on:
+  push:
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Admin-Seed aus Secret (optional)
+        shell: pwsh
+        env:
+          ADMIN_SEED_JSON: ${{ secrets.ADMIN_SEED_JSON }}
+        run: |
+          if ($env:ADMIN_SEED_JSON) {
+            Set-Content -Path src/ZeroOptimize/Config/admin-seed.json -Value $env:ADMIN_SEED_JSON -Encoding UTF8
+            Write-Host "Admin-Seed eingebettet."
+          } else {
+            Write-Host "Kein Admin-Seed - die EXE startet mit Erstkonfiguration."
+          }
+
+      - name: Publish
+        run: dotnet publish src/ZeroOptimize/ZeroOptimize.csproj -c Release -r win-x64 --self-contained true -o release
+
+      - name: Pruefsumme
+        shell: pwsh
+        run: |
+          $h = (Get-FileHash release/ZeroOptimize.exe -Algorithm SHA256).Hash
+          "$h  ZeroOptimize.exe" | Set-Content release/ZeroOptimize.exe.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ZeroOptimize
+          path: |
+            release/ZeroOptimize.exe
+            release/ZeroOptimize.exe.sha256
+
+      - name: GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/ZeroOptimize.exe
+            release/ZeroOptimize.exe.sha256
+          generate_release_notes: true

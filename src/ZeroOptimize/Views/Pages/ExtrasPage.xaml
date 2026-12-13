@@ -1,0 +1,251 @@
+<ui:PageBase x:Class="ZeroOptimize.Views.Pages.ExtrasPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:ZeroOptimize.UI"
+             xmlns:c="clr-namespace:ZeroOptimize.UI.Controls"
+             xmlns:ov="clr-namespace:ZeroOptimize.Overlay"
+             xmlns:l="clr-namespace:ZeroOptimize.Localization">
+    <Grid Margin="30,0,30,24">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <Border HorizontalAlignment="Left" Background="{DynamicResource Brush.Inset}" CornerRadius="12" Padding="4" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" Margin="0,4,0,14">
+            <StackPanel Orientation="Horizontal">
+                <RadioButton Style="{StaticResource Segment}" Content="{l:T Extras.Tab.Overlay}" IsChecked="{Binding TabOverlay}"/>
+                <RadioButton Style="{StaticResource Segment}" Content="{l:T Extras.Tab.Controller}" IsChecked="{Binding TabController}"/>
+                <RadioButton Style="{StaticResource Segment}" Content="{l:T Extras.Tab.GameMode}" IsChecked="{Binding TabGameMode}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- ================= OVERLAY ================= -->
+        <Grid Grid.Row="1" Visibility="{Binding TabOverlay, Converter={StaticResource Vis}}">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="430"/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding OverlayEnabled}">
+                                <StackPanel>
+                                    <TextBlock Text="{l:T Ov.Enable}" Style="{StaticResource Text.H3}"/>
+                                    <TextBlock Text="{Binding FpsStatus}" Style="{StaticResource Text.Caption}" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </CheckBox>
+                            <TextBlock Text="{l:T Ov.Hotkey}" Style="{StaticResource Text.Label}" Margin="0,16,0,6"/>
+                            <Grid>
+                                <TextBox x:Name="HotkeyBox" IsReadOnly="True" Text="{Binding HotkeyText, Mode=OneWay}" PreviewKeyDown="Hotkey_KeyDown" FontFamily="{DynamicResource Font.Mono}" Margin="0,0,0,0"/>
+                            </Grid>
+                            <TextBlock Text="{Binding HotkeyStatus}" Style="{StaticResource Text.Caption}" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="{l:T Ov.Position}" Style="{StaticResource Text.Label}" Margin="0,0,0,8"/>
+                            <UniformGrid x:Name="PosGrid" Columns="3" Width="234" HorizontalAlignment="Left"/>
+                            <TextBlock Text="{l:T Ov.Style}" Style="{StaticResource Text.Label}" Margin="0,12,0,8"/>
+                            <WrapPanel x:Name="StyleWrap"/>
+                            <TextBlock Style="{StaticResource Text.Label}" Margin="0,10,0,4"><Run Text="{l:T Ov.FontSize}"/><Run Text=" · "/><Run Text="{Binding OvFontSize, Mode=OneWay, StringFormat=0}"/></TextBlock>
+                            <Slider Minimum="9" Maximum="30" Value="{Binding OvFontSize}"/>
+                            <TextBlock Style="{StaticResource Text.Label}" Margin="0,8,0,4"><Run Text="{l:T Ov.Opacity}"/><Run Text=" · "/><Run Text="{Binding OpacityPct, Mode=OneWay}"/></TextBlock>
+                            <Slider Minimum="0.25" Maximum="1" Value="{Binding OverlayOpacity}"/>
+                            <TextBlock Style="{StaticResource Text.Label}" Margin="0,8,0,4"><Run Text="{l:T Ov.Margin}"/><Run Text=" · "/><Run Text="{Binding MarginPx, Mode=OneWay, StringFormat=0}"/></TextBlock>
+                            <Slider Minimum="0" Maximum="96" Value="{Binding MarginPx}"/>
+                            <TextBlock Style="{StaticResource Text.Label}" Margin="0,8,0,4"><Run Text="{l:T Ov.Padding}"/><Run Text=" · "/><Run Text="{Binding PaddingPx, Mode=OneWay, StringFormat=0}"/></TextBlock>
+                            <Slider Minimum="0" Maximum="24" Value="{Binding PaddingPx}"/>
+                            <TextBlock Text="{l:T Ov.Color}" Style="{StaticResource Text.Label}" Margin="0,12,0,8"/>
+                            <WrapPanel x:Name="ColorWrap"/>
+                            <TextBlock Text="{l:T Ov.Accent}" Style="{StaticResource Text.Label}" Margin="0,8,0,8"/>
+                            <WrapPanel x:Name="AccentWrap"/>
+                            <CheckBox Style="{StaticResource Toggle}" Content="{l:T Ov.Horizontal}" IsChecked="{Binding Horizontal}" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock Text="{l:T Ov.Values}" Style="{StaticResource Text.Label}" Margin="0,0,0,10"/>
+                            <UniformGrid Columns="2">
+                                <UniformGrid.Resources><Style TargetType="CheckBox" BasedOn="{StaticResource Check}"><Setter Property="Margin" Value="0,0,0,10"/></Style></UniformGrid.Resources>
+                                <CheckBox Content="FPS + 1% Low" IsChecked="{Binding ShowFps}"/>
+                                <CheckBox Content="{l:T Ov.FrameTime}" IsChecked="{Binding ShowFrameTime}"/>
+                                <CheckBox Content="{l:T Ov.CpuLoad}" IsChecked="{Binding ShowCpu}"/>
+                                <CheckBox Content="{l:T Ov.CpuTemp}" IsChecked="{Binding ShowCpuTemp}"/>
+                                <CheckBox Content="{l:T Ov.GpuLoad}" IsChecked="{Binding ShowGpu}"/>
+                                <CheckBox Content="{l:T Ov.GpuTemp}" IsChecked="{Binding ShowGpuTemp}"/>
+                                <CheckBox Content="{l:T Ov.Ram}" IsChecked="{Binding ShowRam}"/>
+                                <CheckBox Content="VRAM" IsChecked="{Binding ShowVram}"/>
+                                <CheckBox Content="{l:T Ov.Ping}" IsChecked="{Binding ShowPing}"/>
+                                <CheckBox Content="{l:T Ov.Clock}" IsChecked="{Binding ShowClock}"/>
+                            </UniformGrid>
+                            <TextBox Tag="{l:T Ov.PingHost}" Text="{Binding PingHost, UpdateSourceTrigger=LostFocus}" Margin="0,4,0,0"/>
+                            <TextBlock Text="{l:T Ov.Note}" Style="{StaticResource Text.Caption}" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+            <Border Grid.Column="2" Style="{StaticResource Card}" VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="{l:T Ov.Preview}" Style="{StaticResource Text.H3}" Margin="0,0,0,12"/>
+                    <Viewbox Stretch="Uniform">
+                        <Grid Width="1280" Height="720" ClipToBounds="True">
+                            <Grid.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="#1B2A44" Offset="0"/><GradientStop Color="#2D3B2A" Offset="0.55"/><GradientStop Color="#0E131B" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Grid.Background>
+                            <Image Source="pack://application:,,,/Assets/Art/tile-gta.jpg" Stretch="UniformToFill" Opacity="0.85" RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <c:Icon Data="{x:Static c:Icons.Crosshair}" Width="44" Height="44" Foreground="#AAFFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <ov:OverlayView x:Name="Preview" PreviewMode="True" Margin="{Binding PreviewMargin}" HorizontalAlignment="{Binding PreviewH}" VerticalAlignment="{Binding PreviewV}" RenderTransformOrigin="0,0">
+                                <ov:OverlayView.LayoutTransform><ScaleTransform ScaleX="1.6" ScaleY="1.6"/></ov:OverlayView.LayoutTransform>
+                            </ov:OverlayView>
+                        </Grid>
+                    </Viewbox>
+                    <TextBlock Text="{l:T Ov.PreviewHint}" Style="{StaticResource Text.Caption}" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- ================= CONTROLLER ================= -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Visibility="{Binding TabController, Converter={StaticResource Vis}}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <Grid>
+                                <TextBlock Text="{l:T Ctrl.Devices}" Style="{StaticResource Text.H3}"/>
+                                <Button Style="{StaticResource Btn.Icon}" HorizontalAlignment="Right" Click="CtrlRefresh_Click"><c:Icon Data="{x:Static c:Icons.Refresh}" Width="16" Height="16"/></Button>
+                            </Grid>
+                            <ItemsControl ItemsSource="{Binding Devices}" Margin="0,8,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,6">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                            <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource Brush.AccentFaint}" Margin="0,0,12,0"><c:Icon Data="{Binding Icon}" Width="18" Height="18" Foreground="{DynamicResource Brush.Accent}"/></Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="12.5"/>
+                                                <TextBlock Text="{Binding Details}" Style="{StaticResource Text.Caption}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{l:T Ctrl.NoDevices}" Style="{StaticResource Text.Caption}" Visibility="{Binding NoDevices, Converter={StaticResource Vis}}"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{l:T Ctrl.Measure}" Style="{StaticResource Text.H3}"/>
+                            <TextBlock Text="{l:T Ctrl.MeasureHint}" Style="{StaticResource Text.Body}" Margin="0,6,0,10"/>
+                            <ComboBox ItemsSource="{Binding MeasureTargets}" SelectedItem="{Binding MeasureTarget}" DisplayMemberPath="Label"/>
+                            <Button Style="{StaticResource Btn.Primary}" Margin="0,12,0,0" Click="Measure_Click" IsEnabled="{Binding NotMeasuring}">
+                                <StackPanel Orientation="Horizontal"><c:Spinner Width="14" Height="14" Brush="White" Margin="0,0,8,0" Visibility="{Binding Measuring, Converter={StaticResource Vis}}"/><TextBlock Text="{Binding MeasureButton}"/></StackPanel>
+                            </Button>
+                            <ItemsControl ItemsSource="{Binding Results}" Margin="0,14,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{DynamicResource Brush.Panel}" CornerRadius="10" Padding="14,10" Margin="0,0,0,8">
+                                            <Grid>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Device}" FontWeight="SemiBold" FontSize="12.5"/>
+                                                    <TextBlock Text="{Binding Details}" Style="{StaticResource Text.Caption}" Margin="0,3,0,0"/>
+                                                </StackPanel>
+                                                <TextBlock Text="{Binding Rate}" Style="{StaticResource Text.Value}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{l:T Ctrl.SupportTitle}" Style="{StaticResource Text.H3}"/>
+                        <TextBlock Text="{l:T Ctrl.SupportText}" Style="{StaticResource Text.Body}" Margin="0,6,0,0"/>
+                        <TextBlock Text="{Binding Recommendations}" Style="{StaticResource Text.Body}" Margin="0,10,0,0" Foreground="{DynamicResource Brush.Text}"/>
+                        <Button Style="{StaticResource Btn.Secondary}" HorizontalAlignment="Left" Margin="0,12,0,0" Content="{l:T Ctrl.UsbTweak}" Click="UsbTweak_Click"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ================= GAME MODE ================= -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Visibility="{Binding TabGameMode, Converter={StaticResource Vis}}">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal"><c:Icon Data="{x:Static c:Icons.Bolt}" Width="20" Height="20" Foreground="{DynamicResource Brush.Accent}"/><TextBlock Text="ZERO GAME MODE" Style="{StaticResource Text.H2}" Margin="10,0,0,0"/></StackPanel>
+                            <TextBlock Text="{l:T GM.Desc}" Style="{StaticResource Text.Body}" Margin="0,8,0,14"/>
+                            <TextBlock Text="{l:T GM.Game}" Style="{StaticResource Text.Label}" Margin="0,0,0,6"/>
+                            <ComboBox ItemsSource="{Binding Games}" SelectedItem="{Binding GmGame}" DisplayMemberPath="Name"/>
+                            <StackPanel Margin="0,14,0,0">
+                                <StackPanel.Resources><Style TargetType="CheckBox" BasedOn="{StaticResource Toggle}"><Setter Property="Margin" Value="0,0,0,12"/></Style></StackPanel.Resources>
+                                <CheckBox Content="{l:T GM.OptPower}" IsChecked="{Binding OptPower}"/>
+                                <CheckBox Content="{l:T GM.OptPriority}" IsChecked="{Binding OptPriority}"/>
+                                <CheckBox Content="{l:T GM.OptNotifications}" IsChecked="{Binding OptNotifications}"/>
+                                <CheckBox Content="{l:T GM.OptOverlay}" IsChecked="{Binding OptOverlay}"/>
+                                <CheckBox Content="{l:T GM.OptRelaunch}" IsChecked="{Binding OptRelaunch}"/>
+                                <CheckBox Content="{l:T Bg.GmLower}" IsChecked="{Binding OptLowerBackground}"/>
+                                <CheckBox Content="{l:T Bg.GmAuto}" IsChecked="{Binding OptAuto}"/>
+                            </StackPanel>
+                            <Button Style="{StaticResource Btn.Primary}" Height="46" FontSize="14" Click="GmStart_Click" Visibility="{Binding GmIdle, Converter={StaticResource Vis}}">
+                                <StackPanel Orientation="Horizontal"><c:Icon Data="{x:Static c:Icons.Play}" Width="16" Height="16"/><TextBlock Text="{l:T GM.Start}" Margin="10,0,0,0"/></StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource Btn.Danger}" Height="46" FontSize="14" Click="GmStop_Click" Visibility="{Binding GmIdle, Converter={StaticResource Vis}, ConverterParameter=invert}">
+                                <StackPanel Orientation="Horizontal"><c:Icon Data="{x:Static c:Icons.Stop}" Width="16" Height="16"/><TextBlock Text="{l:T GM.Stop}" Margin="10,0,0,0"/></StackPanel>
+                            </Button>
+                            <TextBlock Text="{Binding GmStatus}" Style="{StaticResource Text.Caption}" Margin="0,10,0,0" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="2" Style="{StaticResource Card}">
+                        <StackPanel>
+                            <Grid>
+                                <TextBlock Text="{l:T GM.CloseApps}" Style="{StaticResource Text.H3}"/>
+                                <Button Style="{StaticResource Btn.Icon}" HorizontalAlignment="Right" Click="GmRefreshApps_Click"><c:Icon Data="{x:Static c:Icons.Refresh}" Width="16" Height="16"/></Button>
+                            </Grid>
+                            <TextBlock Text="{l:T GM.CloseAppsHint}" Style="{StaticResource Text.Caption}" Margin="0,4,0,10"/>
+                            <ItemsControl ItemsSource="{Binding CloseApps}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,5">
+                                            <CheckBox Style="{StaticResource Check}" IsChecked="{Binding Selected}">
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Name}" FontSize="12.5" FontWeight="SemiBold"/>
+                                                    <TextBlock Text="{Binding Title}" Style="{StaticResource Text.Caption}" TextTrimming="CharacterEllipsis" MaxWidth="320"/>
+                                                </StackPanel>
+                                            </CheckBox>
+                                            <TextBlock Text="{Binding Ram}" Style="{StaticResource Text.Mono}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{l:T GM.NoApps}" Style="{StaticResource Text.Caption}" Visibility="{Binding NoCloseApps, Converter={StaticResource Vis}}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0" Visibility="{Binding GmRunning, Converter={StaticResource Vis}}">
+                    <StackPanel>
+                        <TextBlock Text="{l:T GM.Live}" Style="{StaticResource Text.H3}" Margin="0,0,0,12"/>
+                        <ItemsControl ItemsSource="{Binding GmLive}">
+                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="4"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{DynamicResource Brush.Panel}" CornerRadius="10" Padding="14,10" Margin="0,0,10,10">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Key}" Style="{StaticResource Text.Label}"/>
+                                            <TextBlock Text="{Binding Value}" Style="{StaticResource Text.Value}" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0" Visibility="{Binding HasSummary, Converter={StaticResource Vis}}">
+                    <StackPanel>
+                        <TextBlock Text="{l:T GM.Summary}" Style="{StaticResource Text.H3}"/>
+                        <TextBlock Text="{Binding SummaryText}" Style="{StaticResource Text.Body}" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</ui:PageBase>
