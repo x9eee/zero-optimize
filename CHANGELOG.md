@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an ZERO OPTIMIZE. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [2.1.2] – 2026-12-14
+
+### Verbessert
+- Nach einem Update meldet ZERO beim nächsten Start „Update erfolgreich – Version X ist installiert“.
+
 ## [2.1.1] – 2026-12-14
 
 ### Behoben / Verbessert

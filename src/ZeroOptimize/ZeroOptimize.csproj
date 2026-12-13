@@ -14,7 +14,7 @@
     <AssemblyName>ZeroOptimize</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\zero.ico</ApplicationIcon>
-    <Version>2.1.1</Version>
+    <Version>2.1.2</Version>
     <Product>ZERO OPTIMIZE</Product>
     <Company>ZERO OPTIMIZE Contributors</Company>
     <Copyright>Copyright (c) 2026 ZERO OPTIMIZE Contributors (MIT)</Copyright>

@@ -54,6 +54,8 @@ public sealed class AppSettings
     public bool MinimizeToTray { get; set; }
     public bool CheckForUpdates { get; set; }
     public string UpdateRepository { get; set; } = UpdateChecker.DefaultRepository;
+    /// <summary>Zuletzt gestartete Version (fuer die Meldung "Update erfolgreich").</summary>
+    public string LastRunVersion { get; set; } = "";
     public bool AutoAnalysis { get; set; } = true;
     public bool Notifications { get; set; } = true;
     public RestorePointPolicy RestorePoints { get; set; } = RestorePointPolicy.MajorChanges;

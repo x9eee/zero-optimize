@@ -120,6 +120,13 @@ public partial class App : Application
             var ctx = await SystemContext.BuildAsync();
             TweakEngine.Instance.Rebuild(ctx);
             if (AppSettings.Current.AutoAnalysis) _ = AnalysisEngine.RunAsync(null, includeNetwork: false);
+            var cur = UpdateChecker.Current.ToString(3);
+            if (!IsSelfTest && AppSettings.Current.LastRunVersion != cur)
+            {
+                var prev = AppSettings.Current.LastRunVersion != "" ? AppSettings.Current.LastRunVersion : AppSettings.Current.LastSeenVersion;
+                if (prev != "") Notifier.Success(Loc.F("Update.Done", cur));
+                AppSettings.Current.LastRunVersion = cur; AppSettings.Save();
+            }
             if (AppSettings.Current.CheckForUpdates && await UpdateChecker.CheckAsync() is { State: UpdateChecker.State.Available } u)
                 Notifier.Show(Loc.F("Update.AvailableToast", u.Version), ToastKind.Info);
         }

@@ -888,6 +888,7 @@ public static class Strings
         ["Update.InstallDetail2"] = ("Einstellungen, Lizenz und Tweak-Sicherungen bleiben erhalten.", "Settings, license and tweak backups are kept."),
         ["Update.InstallButton"] = ("Herunterladen & installieren", "Download & install"),
         ["Update.Downloading"] = ("Lade Update herunter … {0} %", "Downloading update … {0} %"),
+        ["Update.Done"] = ("Update erfolgreich – ZERO OPTIMIZE {0} ist installiert.", "Update successful – ZERO OPTIMIZE {0} is installed."),
         ["Update.Starting"] = ("Update wird installiert – ZERO startet gleich neu …", "Installing update – ZERO restarts shortly …"),
     };
 }
